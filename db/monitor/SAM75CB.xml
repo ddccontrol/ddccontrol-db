@@ -1,0 +1,133 @@
+<?xml version="1.0"?>
+<!--
+	Samsung Odyssey G60SD, tested over DisplayPort. Every enabled control was
+	written and read back.
+
+	Raw capabilities string reported by the monitor:
+	(prot(monitor)type(lcd)model(SEC)cmds(01 02 03 07 0C E3 F3)vcp(02 04 05 08 10 12 14(05 08 0B 0C) 16 18 1A 52 60(11 12 0F ) 62 87 8D CC mswhql(1)mccs_ver(2.0)asset_eep(32)mpu_ver(01))
+
+	The vcp(...) group is never closed, so the string cannot be parsed and
+	the supported controls have to be listed in <caps add> below.
+-->
+<monitor name="Samsung Odyssey G60SD" init="standard">
+	<caps add="(type(lcd)vcp(0A(00 01 02) 10 12 14(00 01 02 03) 16 18 1A 60(0F 11 12) 62 87 8D(01 02) 2D(00 01 02 03 04 05 06 07 08 09) 2F DB(00 01) ED(00 01 02 03 04 05 06) F8(00 01) F9(00 01 02 03 04 05) FA))"/>
+	<controls>
+		<!-- Maximum is 50, not 100, for both brightness and contrast. -->
+		<control id="brightness" address="0x10"/>
+		<control id="contrast" address="0x12"/>
+		<control id="sharpness" address="0x87"/>
+
+		<control id="red" address="0x16"/>
+		<control id="green" address="0x18"/>
+		<control id="blue" address="0x1A"/>
+
+		<!-- "Color tone" in the monitor menu. The values do not match the advertised 05 08 0B 0C. The maximum is 4, but the
+		     meaning of 4 is unknown. -->
+		<control id="colorpreset" type="list" address="0x14">
+			<value id="cool" value="0x00"/>
+			<value id="standard" value="0x01"/>
+			<value id="warm1" value="0x02"/>
+			<value id="warm2" value="0x03"/>
+		</control>
+
+		<!-- "Picture mode" in the monitor menu. Not advertised. 0xDC reports the same
+		     value in SDR, but ignores writes and does not follow the mode in HDR. Each
+		     mode has its own brightness, color tone and sharpness, which the monitor
+		     needs a moment to apply. -->
+		<control id="samsung_picture_mode" type="list" address="0x2D" delay="500">
+			<value id="entertain" value="0x00"/>
+			<value id="graphic" value="0x01"/>
+			<value id="eco" value="0x02"/>
+			<value id="game_standard" value="0x03"/>
+			<value id="rpg" value="0x04"/>
+			<value id="rts" value="0x05"/>
+			<value id="fps" value="0x06"/>
+			<value id="sports" value="0x07"/>
+			<value id="original" value="0x08"/>
+			<value id="custom" value="0x09"/>
+		</control>
+
+		<!-- As advertised in the capabilities string. Switching to both HDMI inputs
+		     and back to DP was tested from the DP side. -->
+		<control id="inputsource" type="list" address="0x60">
+			<value id="dp1" value="0x0f"/>
+			<value id="hdmi1" value="0x11"/>
+			<value id="hdmi2" value="0x12"/>
+		</control>
+
+		<!-- Not advertised. While this is on, brightness, color tone, picture mode and
+		     black equalizer are locked and read back 253. -->
+		<control id="samsung_eye_saver" type="list" address="0x0A" delay="500">
+			<value id="off" value="0x00"/>
+			<value id="low" value="0x01"/>
+			<value id="high" value="0x02"/>
+		</control>
+
+		<!-- Not advertised. 0 to 10. -->
+		<control id="samsung_black_equalizer" address="0x2F"/>
+
+		<!-- "Virtual Aim Point" in the monitor menu. Not advertised. -->
+		<control id="crosshair" type="list" address="0xED">
+			<value id="off" value="0x00"/>
+			<value id="style-1" value="0x01"/>
+			<value id="style-2" value="0x02"/>
+			<value id="style-3" value="0x03"/>
+			<value id="style-4" value="0x04"/>
+			<value id="style-5" value="0x05"/>
+			<value id="style-6" value="0x06"/>
+		</control>
+
+		<!-- "Screen Size" in the monitor menu. Not advertised. The maximum is 9, but the
+		     menu only offers these two. -->
+		<control id="screensize" type="list" address="0xDB">
+			<value id="auto" value="0x00"/>
+			<value id="wide" value="0x01"/>
+		</control>
+
+		<!-- Headphone output. -->
+		<control id="audiospeakervolume" address="0x62"/>
+		<!-- Writing 2 unmutes, but the monitor then reads back 0. Writing 0 is ignored. -->
+		<control id="audiospeakermute" type="list" address="0x8D">
+			<value id="mute" value="1"/>
+			<value id="unmute" value="2"/>
+		</control>
+
+		<!-- "Infinity Core Lighting" in the monitor menu. Not advertised; same scheme as
+		     SAM7476, but the palette is 12 columns by 4 rows: value = row*12 + column
+		     (0..47). Effect and color read 253 when they do not apply. -->
+		<control id="samsung_lighting" address="0xF8">
+			<value id="off" value="0x00"/>
+			<value id="manual" value="0x01"/>
+		</control>
+		<control id="samsung_lighting_effect" address="0xF9">
+			<value id="aurora" value="0x00"/>
+			<value id="aurorarotation" value="0x01"/>
+			<value id="comet" value="0x02"/>
+			<value id="static" value="0x03"/>
+			<value id="rainbow" value="0x04"/>
+			<value id="breathing" value="0x05"/>
+		</control>
+		<control id="samsung_lighting_color" address="0xFA"/>
+
+		<!--
+			Not enabled, pending verification on hardware:
+
+			0xCC language: reads 0x02 (English); other values untested.
+			0x04, 0x05, 0x08: factory resets; advertised, write-only, untested.
+
+			Not advertised, although they answer reads:
+
+			0xD6 dpms: reads 0x00, which is not a valid MCCS power state.
+			0xE2 PIP state, reported as a bit field: bit 0 on/off, bit 4 size, bits 6-7
+			position (top left, top right, bottom left, bottom right). Read-only:
+			writes are ignored, whether PIP is on or off.
+			0xE8 PIP sound source: 0 or 1, can be written while PIP is on. Which value is
+			which source is not verified.
+			0x23 OSD display time: 0 5 sec, 1 10 sec, 2 20 sec, 3 200 sec. Ignores writes.
+			0x25 off timer length in hours, maximum 23; writing is not tested.
+			0x2C Power LED: 0 Working, 1 Stand-by. Ignores writes.
+			0xF2 bit 0 is FreeSync Premium Pro; writing is not tested.
+			0xF7 Save Energy: 0 off, 1 on. Ignores writes.
+		-->
+	</controls>
+</monitor>
