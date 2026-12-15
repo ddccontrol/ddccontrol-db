@@ -2,43 +2,172 @@
 <!-- https://github.com/ddccontrol/ddccontrol-db/issues/32 -->
 <monitor name="BenQ BL2420PT" init="standard">
 	<!--
-		Conservative profile based on issue-provided scan output.
-		Only explicitly named, non-destructive controls are exposed.
+		Every control and value listed as active below was written on a
+		BL2420PT (firmware 0.10, DisplayPort input) and checked in the OSD.
+		The monitor silently ignores writes to items that are greyed out in
+		the OSD; the comments below say when that happens.
+		6C, 6E, 70 and FC work but are missing from the capabilities string.
 	-->
-	<caps add="(type(lcd)vcp(10 12 16 18 1A 62))" remove="(vcp(00 02 04 05 06 08 0E 1C 1E 20 22 24 26 28 30 32 38 3A 3C 3E 40 42 44 46 48 4A 4C 54 56 58 60 6C 6E 70 AA B0 D6 E1))"/>
+	<caps add="(type(lcd)vcp(02 05 08 10 12 16 18 1A 60 62 6C 6E 70 D6 FC))" remove="(vcp(00 04 06 0E 1C 1E 20 22 24 26 28 30 32 38 3A 3C 3E 40 42 44 46 48 4A 4C 54 56 58 AA B0 E1))"/>
 	<controls>
-		<!-- Known controls enabled through the VESA include: -->
-		<!-- Control 0x10: +/50/100 C [Brightness] -->
-		<!-- Control 0x12: +/50/100 C [Contrast] -->
-		<!-- Control 0x16: +/100/100 C [Red maximum level] -->
-		<!-- Control 0x18: +/100/100 C [Green maximum level] -->
-		<!-- Control 0x1a: +/100/100 C [Blue maximum level] -->
-		<!-- Control 0x62: +/100/100 C [Audio Speaker Volume Adjust] -->
+		<!-- Low Blue Light reads back with its level in the high byte -->
+		<control id="bnqmode" type="list" address="0xDC">
+			<value id="mode0" value="0x00"/>
+			<value id="mode3" value="0x03"/>
+			<value id="modeB" value="0x0B"/>
+			<value id="modeC" value="0x0C"/>
+			<value id="modeE" value="0x0E"/>
+			<value id="modeF" value="0x0F"/>
+			<value id="mode10" value="0x10"/>
+			<value id="mode11" value="0x11"/>
+			<value id="mode12" value="0x12"/>
+			<value id="mode13_1" value="0x0113"/>
+			<value id="mode13_2" value="0x0213"/>
+			<value id="mode13_3" value="0x0313"/>
+			<value id="mode13_4" value="0x0413"/>
+			<value id="mode14" value="0x14"/>
+		</control>
+		<control id="bnqanimation" address="0xF9" min="0" max="10"/>
+		<!-- Only readable in the Movie and Photo picture modes; tested in Movie -->
+		<control id="bnqdynamiccontrast" address="0xEA" min="0" max="5"/>
+		<!-- Only readable in the Movie, Photo, M-book, CAD/CAM and Animation picture modes; tested in Movie -->
+		<control id="bnqsenseyedemo" type="list" address="0xF4">
+			<value id="off" value="0x00"/>
+			<value id="on" value="0x01"/>
+		</control>
+		<control id="bnqama" type="list" address="0xF0">
+			<value id="off" value="0x00"/>
+			<value id="high" value="0x01"/>
+			<value id="premium" value="0x02"/>
+		</control>
+		<control id="sharpness" address="0x87"/>
+		<control id="gammamode" type="list" address="0x72">
+			<value id="mode1" value="0x50"/>
+			<value id="mode2" value="0x64"/>
+			<value id="mode3" value="0x78"/>
+			<value id="mode4" value="0x8C"/>
+			<value id="mode5" value="0xA0"/>
+		</control>
+		<!-- OSD names: Reddish, Normal, Bluish, User Define. User Define is only accepted in the User picture mode -->
+		<control id="colorpreset" type="list" address="0x14">
+			<value id="warm" value="0x04"/>
+			<value id="normal" value="0x05"/>
+			<value id="cool" value="0x08"/>
+			<value id="user" value="0x0B"/>
+		</control>
+		<!-- Saturation and hue are only available in the User picture mode -->
+		<control id="saturation" address="0x8A"/>
+		<control id="hue" address="0x90"/>
+		<!-- Locked to Full at the native resolution -->
+		<control id="displayscaling" type="list" address="0x86">
+			<value id="1to1" value="0x01"/>
+			<value id="full" value="0x02"/>
+			<value id="aspect" value="0x05"/>
+		</control>
+		<control id="autopivot" type="list" address="0xFC">
+			<value id="off" value="0x00"/>
+			<value id="on" value="0x01"/>
+		</control>
+		<!-- 0x01 (VGA) and 0x03 (DVI) are also advertised but were not tested -->
+		<control id="inputsource" type="list" address="0x60">
+			<value id="dp" value="0x0F"/>
+			<value id="hdmi" value="0x11"/>
+		</control>
+		<control id="dpautoswitch" type="list" address="0xF6">
+			<value id="off" value="0x00"/>
+			<value id="on" value="0x01"/>
+		</control>
+		<control id="hdmiautoswitch" type="list" address="0xF7">
+			<value id="off" value="0x00"/>
+			<value id="on" value="0x01"/>
+		</control>
+		<control id="resolutionnotifier" type="list" address="0xEF">
+			<value id="off" value="0x00"/>
+			<value id="on" value="0x01"/>
+		</control>
+		<control id="bnqeyeprotect" type="list" address="0xE2">
+			<value id="off" value="0x00"/>
+			<value id="on" value="0x01"/>
+		</control>
+		<!-- Only available when Eye Protect is on -->
+		<control id="bnqeyeprotectmeter" type="list" address="0xE3">
+			<value id="off" value="0x00"/>
+			<value id="on" value="0x01"/>
+		</control>
+		<control id="bnqecosensor" type="list" address="0xE7">
+			<value id="off" value="0x00"/>
+			<value id="on" value="0x01"/>
+		</control>
+		<!-- Tested with ECO Sensor on -->
+		<control id="bnqecosensormeter" type="list" address="0xE8">
+			<value id="off" value="0x00"/>
+			<value id="on" value="0x01"/>
+		</control>
+		<!-- Only accepted when ECO Sensor is on; reads 0 otherwise -->
+		<control id="bnqsensorrange" type="list" address="0xE9">
+			<value id="near" value="0x01"/>
+			<value id="middle" value="0x02"/>
+			<value id="far" value="0x03"/>
+		</control>
+		<control id="bnqsmartreminder" type="list" address="0xF1">
+			<value id="off" value="0x00"/>
+			<value id="on" value="0x01"/>
+		</control>
+		<control id="autopoweroff" type="list" address="0xF8">
+			<value id="off" value="0x00"/>
+			<value id="10min" value="0x0A"/>
+			<value id="20min" value="0x14"/>
+			<value id="30min" value="0x1E"/>
+		</control>
 
 		<!--
-			Named controls kept disabled until their write behavior and values
-			are verified on hardware; this includes reset, input, and power controls.
+			Set to 2 by the monitor when a setting is changed in the OSD, and
+			cleared by writing 1. 0x52 does not report which control changed.
 		-->
-		<!-- Control 0x02: +/1/255 C [Secondary Degauss - Secondary Degauss] -->
-		<!-- Control 0x04: +/0/1 C [Restore Factory Defaults] -->
-		<!-- Control 0x05: +/0/1 C [Restore Brightness and Contrast] -->
-		<!-- Control 0x08: +/0/1 C [Restore Factory Default Color] -->
-		<!-- Control 0x60: +/3/3 C [Input Source Select - Digital] -->
-		<!-- Control 0xaa: +/2/100 C [OSD Orientation - Portrait] -->
-		<!-- Control 0xd6: +/1/4 C [DPMS Control - On] -->
+		<control id="newcontrolvalue" type="list" address="0x02">
+			<value id="nochanges" value="0x01"/>
+			<value id="changed" value="0x02"/>
+		</control>
 
-		<!-- Unknown controls from the issue output (left commented for future investigation): -->
-		<!-- Control 0x0b: +/50/65535 C [???] -->
-		<!-- Control 0x0c: +/70/126 C [???] -->
-		<!-- Control 0x14: +/5/11 C [???] -->
-		<!-- Control 0x52: +/0/255 C [???] -->
-		<!-- Control 0x6c: +/50/100 [???] -->
-		<!-- Control 0x6e: +/50/100 [???] -->
-		<!-- Control 0x70: +/50/100 [???] -->
-		<!-- Control 0x72: +/120/160 C [???] -->
-		<!-- Control 0x86: +/2/5 C [???] -->
-		<!-- Control 0x87: +/5/10 C [???] -->
+		<!--
+			Over DisplayPort, off drops the link and DDC/CI stops responding,
+			so the monitor has to be turned on again with its power button.
+		-->
+		<control id="dpms" type="list" address="0xD6">
+			<value id="on" value="0x01"/>
+			<value id="off" value="0x04"/>
+		</control>
+
+		<!--
+			0x05 resets brightness (to 75) and contrast (to 50).
+			0x08 resets color preset and gamma, and also brightness (to 75).
+			While Eye Protect is on, the actual backlight can end up different
+			from the reported brightness. Seen after both resets, and once after
+			changing brightness in the OSD and then over DDC. Turning Eye
+			Protect off and on again fixed the last case.
+		-->
+		<control id="defaultluma" address="0x05" delay="2000"/>
+		<control id="defaultcolor" address="0x08" delay="2000"/>
+
+		<!--
+			Identified but not exposed.
+			0xf2: Smart Reminder timing, high byte = duration in seconds (5-25),
+			      low byte = interval in minutes (20-100), e.g. 0x0A14.
+			0x0c: color temperature, 3000K + 50K * value (0x0b is the step).
+			0xaa: screen orientation, ignores writes; reads 0x01 in landscape and
+			      0xFF when Auto Pivot is off. Portrait was not checked.
+			0xda: overscan according to MCCS; greyed out and ignored on DisplayPort.
+		-->
+
+		<!--
+			Kept disabled because they were not tested on this monitor; this
+			includes the full factory reset.
+		-->
+		<!-- Control 0x04: +/0/1 C [Restore Factory Defaults] -->
 		<!-- Control 0x8d: +/2/2 C [???] -->
+
+		<!-- Unknown controls (left commented for future investigation): -->
+		<!-- Control 0x52: +/0/255 C [???] (stays 0 after a change in the OSD) -->
 		<!-- Control 0xac: +/23264/65281 C [???] -->
 		<!-- Control 0xae: +/6000/65535 C [???] -->
 		<!-- Control 0xb2: +/1/8 C [???] -->
@@ -49,28 +178,12 @@
 		<!-- Control 0xc8: +/18/65535 C [???] -->
 		<!-- Control 0xc9: +/7/65535 C [???] -->
 		<!-- Control 0xca: +/2/2 C [???] -->
-		<!-- Control 0xcc: +/4/255 C [???] -->
-		<!-- Control 0xd8: +/6/6 C [???] -->
-		<!-- Control 0xdc: +/0/19 C [???] -->
+		<!-- Control 0xd8: +/6/6 C [???] (changes together with Auto Pivot) -->
 		<!-- Control 0xdf: +/513/65535 C [???] -->
-		<!-- Control 0xe2: +/1/1 C [???] -->
-		<!-- Control 0xe3: +/0/1 C [???] -->
-		<!-- Control 0xe7: +/0/255 C [???] -->
-		<!-- Control 0xe8: +/0/255 C [???] -->
-		<!-- Control 0xe9: +/0/3 C [???] -->
-		<!-- Control 0xef: +/1/1 C [???] -->
-		<!-- Control 0xf0: +/1/2 C [???] -->
-		<!-- Control 0xf1: +/0/1 C [???] -->
-		<!-- Control 0xf2: +/1300/6500 C [???] -->
-		<!-- Control 0xf5: +/1/3 C [???] -->
-		<!-- Control 0xf6: +/1/1 C [???] -->
-		<!-- Control 0xf7: +/0/1 C [???] -->
-		<!-- Control 0xf8: +/0/30 C [???] -->
-		<!-- Control 0xf9: +/1/10 C [???] -->
-		<!-- Control 0xfc: +/1/1 [???] -->
+		<!-- Control 0xf5: +/1/3 C [???] (accepts 2, no visible effect) -->
 		<!-- Control 0xfe: +/0/255 [???] -->
 		<!-- Control 0xff: +/0/1 C [???] -->
 	</controls>
-	<!-- VESA controls not explicitly confirmed by the scan are removed above. -->
+	<!-- VESA controls that are unsupported or untested are removed above. -->
 	<include file="VESA"/>
 </monitor>
