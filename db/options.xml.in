@@ -159,6 +159,34 @@
 				<value id="on" name="On" />
 			</control>
 		</subgroup>
+		<!-- BenQ BL2420PT (BNQ801B) -->
+		<subgroup name="BenQ Sensors">
+			<control id="bnqeyeprotect" type="list" name="Eye Protect">
+				<value id="off" name="Off"/>
+				<value id="on" name="On"/>
+			</control>
+			<control id="bnqeyeprotectmeter" type="list" name="Eye Protect Meter">
+				<value id="off" name="Off"/>
+				<value id="on" name="On"/>
+			</control>
+			<control id="bnqecosensor" type="list" name="ECO Sensor">
+				<value id="off" name="Off"/>
+				<value id="on" name="On"/>
+			</control>
+			<control id="bnqecosensormeter" type="list" name="ECO Sensor Meter">
+				<value id="off" name="Off"/>
+				<value id="on" name="On"/>
+			</control>
+			<control id="bnqsensorrange" type="list" name="ECO Sensor Range">
+				<value id="near" name="Near"/>
+				<value id="middle" name="Middle"/>
+				<value id="far" name="Far"/>
+			</control>
+			<control id="bnqsmartreminder" type="list" name="Smart Reminder">
+				<value id="off" name="Off"/>
+				<value id="on" name="On"/>
+			</control>
+		</subgroup>
 		<!-- sub group for modes on recent Acer monitors (e.g. ACR0692) -->
 		<subgroup name="Modes">
 			<!-- NEWLY ADDED for ACR0692-->
@@ -249,6 +277,11 @@
 				<value id="mode11" name="Presentation" value="0x11"/>
 				<value id="mode12" name="User" value="0x12"/>
 				<value id="mode13" name="Low Blue Light" value="0x13"/>
+				<!-- BNQ801B: the high byte selects the Low Blue Light level -->
+				<value id="mode13_1" name="Low Blue Light (Multimedia)" value="0x0113"/>
+				<value id="mode13_2" name="Low Blue Light (Web Surfing)" value="0x0213"/>
+				<value id="mode13_3" name="Low Blue Light (Office)" value="0x0313"/>
+				<value id="mode13_4" name="Low Blue Light (Reading)" value="0x0413"/>
 				<value id="mode14" name="Animation" value="0x14"/>
 				<value id="mode15" name="FPS1" value="0x15"/>
 				<value id="mode16" name="FPS2" value="0x16"/>
@@ -256,6 +289,18 @@
 				<value id="mode18" name="Gamer 1" value="0x18"/>
 				<value id="mode19" name="Gamer 2" value="0x19"/>
 				<value id="mode1A" name="Gamer 3" value="0x1A"/>
+			</control>
+			<!-- BenQ BL2420PT (BNQ801B) -->
+			<control id="bnqanimation" type="value" name="Animation Level"/>
+			<control id="bnqdynamiccontrast" type="value" name="Dynamic Contrast (Movie and Photo modes only)"/>
+			<control id="bnqama" type="list" name="AMA">
+				<value id="off" name="Off"/>
+				<value id="high" name="High"/>
+				<value id="premium" name="Premium"/>
+			</control>
+			<control id="bnqsenseyedemo" type="list" name="Senseye Demo (Movie, Photo, M-book, CAD/CAM and Animation modes only)">
+				<value id="off" name="Off"/>
+				<value id="on" name="On"/>
 			</control>
 		</subgroup>
 		<subgroup name="LG Picture">
@@ -311,6 +356,7 @@
 				<value id="mode2" name="Mode 2"/>
 				<value id="mode3" name="Mode 3"/>
 				<value id="mode4" name="Mode 4"/>
+				<value id="mode5" name="Mode 5"/>
 			</control>
 		</subgroup>
 		<subgroup name="Color maximum level">
@@ -503,6 +549,8 @@
 					<value id="2" name="2" value="0x02"/>
 					<value id="11" name="11" value="0x0b"/>
 					<value id="full" name="Full" value="0x02"/>
+					<value id="1to1" name="1:1"/>
+					<value id="aspect" name="Aspect"/>
 					<!-- <value id="4:3" name="4:3" value="0x??"/>
 					<value id="1:1" name="1:1" value="0x??"/> -->
 					<value id="overscan" name="Overscan" value="0x0c"/>
@@ -567,6 +615,10 @@
 				<value id="landscape" name="Landscape (0 degrees)" value="0x01"/>
 				<value id="portrait" name="Portrait (90 degrees)" value="0x02"/>
 				<value id="cannotsupply" name="Display cannot suply orientation" value="0xFF"/>
+			</control>
+			<control id="autopivot" type="list" name="Auto Pivot">
+				<value id="off" name="Off"/>
+				<value id="on" name="On"/>
 			</control>
 		</subgroup>
 	</group>
@@ -697,6 +749,14 @@
 			<control id="resolutionnotifier" type="list" name="Display Resolution Notifier" address="0xf6">
 				<value id="on" name="On"/>
 				<value id="off" name="Off"/>
+			</control>
+			<control id="dpautoswitch" type="list" name="DP Auto Switch">
+				<value id="off" name="Off"/>
+				<value id="on" name="On"/>
+			</control>
+			<control id="hdmiautoswitch" type="list" name="HDMI Auto Switch">
+				<value id="off" name="Off"/>
+				<value id="on" name="On"/>
 			</control>
 			<control id="inputsource" type="list" name="Input Source Select (Main)" address="0x60">
 				<value id="analog" name="Analog"/>
@@ -874,6 +934,12 @@
 			</control>
 		</subgroup>
 		<subgroup name="Power control">
+			<control id="autopoweroff" type="list" name="Auto Power Off">
+				<value id="off" name="Off"/>
+				<value id="10min" name="10 minutes"/>
+				<value id="20min" name="20 minutes"/>
+				<value id="30min" name="30 minutes"/>
+			</control>
 				<control id="dpms" type="list" name="DPMS Control" address="0xd6">
 					<value id="on" name="On"/>
 					<value id="standby" name="Standby"/>
