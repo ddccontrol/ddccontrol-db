@@ -327,6 +327,27 @@
 				<value id="rec709" name="REC709"/>
 			</control>
 		</subgroup>
+		<subgroup name="Samsung Picture">
+			<!-- SAM75CB. Each mode has its own brightness, color tone and sharpness. -->
+			<control id="samsung_picture_mode" type="list" name="Picture Mode" address="0x2D" refresh="all">
+				<value id="entertain" name="Entertain"/>
+				<value id="graphic" name="Graphic"/>
+				<value id="eco" name="Eco"/>
+				<value id="game_standard" name="Game Standard"/>
+				<value id="rpg" name="RPG"/>
+				<value id="rts" name="RTS"/>
+				<value id="fps" name="FPS"/>
+				<value id="sports" name="Sports"/>
+				<value id="original" name="Original"/>
+				<value id="custom" name="Custom"/>
+			</control>
+			<control id="samsung_eye_saver" type="list" name="Eye Saver Mode" address="0x0A" refresh="all">
+				<value id="off" name="Off"/>
+				<value id="low" name="Low"/>
+				<value id="high" name="High"/>
+			</control>
+			<control id="samsung_black_equalizer" type="value" name="Black Equalizer" address="0x2F"/>
+		</subgroup>
 		<subgroup name="Gamma" >
 			<control id="gamma" type="list" name="Gamma" address="0xF2" >
 				<value id="-0.5" name="-0.5"/>
@@ -403,6 +424,7 @@
 			<control id="colorpreset" type="list" name="Color Preset" address="0x14">
 				<!-- SAM00BA@0xe0 -->
 				<value id="normal" name="Normal"/>
+				<value id="standard" name="Standard"/>
 				<value id="custom" name="Custom"/>
 				<value id="manual" name="Manual"/>
 				<value id="warm" name="Warm"/>
@@ -842,8 +864,10 @@
 				<value id="normal" name="Normal"/>
 			</control>
 			<control id="audiospeakermute" type="list" name="Audio Speaker Mute" address="0x8d">
-				<value id="mute" name="Mute" value="1"/>
+				<!-- Unmute first: some monitors (SAM75CB) read back 0 when not muted, and
+				     gddccontrol starts on the first entry when no value matches. -->
 				<value id="unmute" name="Unmute" value="2"/>
+				<value id="mute" name="Mute" value="1"/>
 			</control>
 		</subgroup>
 		<subgroup name="Degauss">
