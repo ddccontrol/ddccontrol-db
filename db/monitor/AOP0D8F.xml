@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<monitor name="AOPEN 27HC5U S3" init="standard">
+	<!--
+		Conservative profile. Every active control was written and read back
+		on hardware over HDMI.
+
+		delay="300" is needed: without it, a contrast write sent right after a
+		brightness write was lost.
+	-->
+	<caps add="(type(lcd)vcp(10 12 62 E2 E5))" remove="(vcp(00 02 04 05 06 08 0E 16 18 1A 1C 1E 20 22 24 26 28 30 32 38 3A 3C 3E 40 42 44 46 48 4A 4C 54 56 58 60 6C 6E 70 AA B0 CC D6 E1))"/>
+	<controls>
+		<control id="brightness" address="0x10" delay="300"/>
+		<control id="contrast" address="0x12" delay="300"/>
+		<control id="audiospeakervolume" address="0x62" delay="300"/>
+		<control id="blackboost" address="0xe5" delay="300"/>
+
+		<!-- Each mode has its own brightness. Names confirmed in the monitor's menu. -->
+		<control id="mode" address="0xe2" delay="300">
+			<value id="user" value="0"/>
+			<value id="standard" value="1"/>
+			<value id="eco" value="2"/>
+			<value id="graphics" value="3"/>
+			<value id="action" value="5"/>
+			<value id="racing" value="6"/>
+			<value id="sports" value="7"/>
+			<value id="hdr" value="11"/>
+			<!--
+				16, 17 and 18 are advertised, but the value stayed at 11 when
+				they were written after it.
+			-->
+		</control>
+
+		<!-- Seen changing with the FreeSync menu setting (1 on, 0 off). Never written.
+		     Changing it in the menu dropped the video link. -->
+		<!-- Control 0xe6: FreeSync -->
+	</controls>
+	<include file="VESA"/>
+</monitor>

@@ -203,6 +203,8 @@
 				<value id="action" name="Action" value="5"/>
 				<value id="racing" name="Racing" value="6"/>
 				<value id="sports" name="Sports" value="7"/>
+				<!-- AOP0D8F -->
+				<value id="hdr" name="HDR" value="11"/>
 			</control>
 			<!-- LEN66C9 -->
 			<control id="scenario" type="list" name="Scenario" address="0xDC">
