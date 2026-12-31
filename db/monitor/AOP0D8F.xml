@@ -25,8 +25,8 @@
 			<value id="sports" value="7"/>
 			<value id="hdr" value="11"/>
 			<!--
-				16, 17 and 18 are advertised, but the value stayed at 11 when
-				they were written after it.
+				16, 17 and 18 are advertised, but writing them did nothing
+				(tried from Standard and from HDR).
 			-->
 		</control>
 
