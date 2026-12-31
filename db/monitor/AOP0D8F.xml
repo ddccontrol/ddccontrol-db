@@ -33,6 +33,15 @@
 		<!-- Seen changing with the FreeSync menu setting (1 on, 0 off). Never written.
 		     Changing it in the menu dropped the video link. -->
 		<!-- Control 0xe6: FreeSync -->
+
+		<!--
+			Banked settings: write a selector to 0xe0 (or 0xe7), then read or write
+			the value at 0xe1 (or 0xe8). A plain control cannot express this.
+			0xe0: 0 key lock, 4 over drive, 5 refresh rate number, 6 aim point
+			0xe7: 0 blue light, 1 gamma, 2 color temperature
+			So 0xe1 is not a power control here: it holds the setting that 0xe0
+			selected last.
+		-->
 	</controls>
 	<include file="VESA"/>
 </monitor>
